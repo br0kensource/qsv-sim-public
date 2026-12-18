@@ -1,0 +1,1 @@
+"""Small NumPy statevector simulator."""
