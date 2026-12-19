@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from sim.states import tensor
+from .states import tensor
 
 ATOL = 1e-10
 
