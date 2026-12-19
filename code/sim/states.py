@@ -30,6 +30,15 @@ def equal_to_glob_phase(a, b) -> bool:
     return bool(np.isclose(abs(np.vdot(a, b)), 1.0, atol=ATOL))
 
 
+def tensor(*states) -> np.ndarray:
+    """
+    Get Kronecker product of some states where highest-numbered qubit is the leftmost argument.
+    """
+    if not states:
+        raise ValueError("Tensor needs at least one state")
+    return reduce(np.kron, (np.asarray(state, dtype=complex) for state in states))
+
+
 ZERO = ket("0")
 ONE = ket("1")
 PLUS = normalise(ZERO + ONE)
