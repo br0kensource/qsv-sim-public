@@ -59,3 +59,11 @@ def prob_of(p, event: dict) -> float:
     for qubit, bit in event.items():
         mask &= ((idx >> qubit) & 1) == bit
     return float(p[mask].sum())
+
+
+def conditional(p, event: dict, given: dict) -> float:
+    """P(event | given) = P(event and given) / P(given)."""
+    denom = prob_of(p, given)
+    if denom == 0:
+        raise ValueError("Can't condition on an event with zero probability")
+    return prob_of(p, {**given, **event}) / denom

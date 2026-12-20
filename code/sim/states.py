@@ -2,7 +2,6 @@
 
 from functools import reduce
 import numpy as np
-from .gates import CNOT, H, on_qubit
 
 ATOL = 1e-10
 
@@ -57,7 +56,7 @@ def is_product(state) -> bool:
 
 def factorise(state):
     """
-    Split two-qubit product state into (q1 factor, q2 factor)
+    Split two-qubit product state into (q1 factor, q0 factor)
     """
     if not is_product(state):
         raise ValueError("Can't factorise entangled state")
@@ -69,6 +68,8 @@ def factorise(state):
 
 
 def bell_state() -> np.ndarray:
+    from .gates import CNOT, H, on_qubit  # imported here to avoid a circular import
+
     return CNOT(1, 0) @ on_qubit(H, 1, 2) @ ket("00")
 
 
