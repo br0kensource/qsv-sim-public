@@ -78,3 +78,12 @@ PHI_PLUS = normalise(ket("00") + ket("11"))
 PHI_MINUS = normalise(ket("00") - ket("11"))
 PSI_PLUS = normalise(ket("01") + ket("10"))
 PSI_MINUS = normalise(ket("01") - ket("10"))
+
+
+def overlap(a, b) -> float:
+    """
+    Does |<a|b>|^2. Will be 1 if a and b are same state, 0 if orthogonal.
+    """
+    return float(
+        abs(np.vdot(np.asarray(a, dtype=complex), np.asarray(b, dtype=complex))) ** 2
+    )
