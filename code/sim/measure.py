@@ -67,3 +67,18 @@ def conditional(p, event: dict, given: dict) -> float:
     if denom == 0:
         raise ValueError("Can't condition on an event with zero probability")
     return prob_of(p, {**given, **event}) / denom
+
+
+def qubit_probs(state, qubit: int, basis: str = "Z") -> np.ndarray:
+    """
+    Outcome Probabilities (P(0), P(1)) for measuring one qubit of n-qubit state.
+    """
+    from .gates import on_qubit
+
+    state = np.asarray(state, dtype=complex)
+    n = int(np.log2(len(state)))
+    basis = basis.upper()
+    if basis not in TO_Z:
+        raise ValueError(f"Basis must be one of {list(TO_Z)}, but got {basis!r}")
+    p = np.abs(on_qubit(TO_Z[basis], qubit, n) @ state) ** 2
+    return np.array([prob_of(p, {qubit: 0}), prob_of(p, {qubit: 1})])
