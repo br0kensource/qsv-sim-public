@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from .gates import H, S, dagger
+from .gates import H, S, dagger, on_qubit
 from .states import MINUS, MINUS_I, ONE, PLUS, PLUS_I, ZERO
 
 BASES = {
@@ -73,8 +73,6 @@ def qubit_probs(state, qubit: int, basis: str = "Z") -> np.ndarray:
     """
     Outcome Probabilities (P(0), P(1)) for measuring one qubit of n-qubit state.
     """
-    from .gates import on_qubit
-
     state = np.asarray(state, dtype=complex)
     n = int(np.log2(len(state)))
     basis = basis.upper()

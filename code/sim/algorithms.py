@@ -13,7 +13,7 @@ def copy_attempt(a, blank=ZERO, U=COPIER) -> np.ndarray:
     return np.asarray(U, dtype=complex) @ tensor(blank, a)
 
 
-# From Quantum Advantage lecture slide 4
+# The four one-bit functions (L5 slide 9.2)
 FUNCTIONS = {
     "0": lambda x: 0,
     "x": lambda x: x,
@@ -26,7 +26,7 @@ BALANCED = ("x", "1-x")
 
 def oracle(f) -> np.ndarray:
     """
-    U_f |x, y> = |x, y XOR f(x)> from slide 6 lecture week 5.
+    U_f |x, y> = |x, y XOR f(x)> (L5 slide 9.4).
 
     2*x+y orders input basis state where x is high bit and y is low bit: |00⟩=0, |01⟩=1, |10⟩=2, |11⟩=3.
     """
@@ -37,7 +37,7 @@ def oracle(f) -> np.ndarray:
     return U
 
 
-# Same lecture slide 7
+# The same four oracles built from gates (L5 slide 9.5)
 ORACLE_GATES = {
     "0": np.kron(I, I),
     "1": on_qubit(X, 0, 2),
@@ -48,7 +48,7 @@ ORACLE_GATES = {
 
 def deutsch_state(f) -> np.ndarray:
     """
-    Slide 8 gives: (H OTIMES I) U_f (H OTIMES H) |01> as state at end of Deutsch circuit.
+    L5 slide 9.6 gives: (H OTIMES I) U_f (H OTIMES H) |01> as state at end of Deutsch circuit.
     """
     HH = np.kron(H, H)
     return on_qubit(H, 1, 2) @ oracle(f) @ HH @ ket("01")
