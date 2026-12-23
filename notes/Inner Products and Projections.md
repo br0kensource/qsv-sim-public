@@ -2,11 +2,11 @@
 # Inner Products
 - If $\ket{\psi}$, then $\bra{\psi}=(\ket{\psi})^{\dagger}$.
 - The inner product of two vectors (a bra and a ket) gives a scalar result. I.e: $$\braket{\psi|\phi}=\begin{pmatrix}
-\alpha_{1}&  ...& \alpha_{n}\end{pmatrix}\begin{pmatrix}
+\overline{\alpha_{1}}&  ...& \overline{\alpha_{n}}\end{pmatrix}\begin{pmatrix}
  \beta _{1}\\
  ...\\
 
-\beta _{n}\end{pmatrix}=\alpha_{1}\beta_{1}+...+\alpha_{n}\beta_{n}$$
+\beta _{n}\end{pmatrix}=\overline{\alpha_{1}}\beta_{1}+...+\overline{\alpha_{n}}\beta_{n}$$
 - For classical states $a$ and $b$ satisfying $a \neq b$, $\braket{a|a}=1$ and $\braket{a|b}=0$.
 - __Euclidian norm__: $||\ket{\psi}||=\sqrt{\braket{\psi|\psi}}$. Always non-negative and always a real number.
 - __Conjugate symmetry__: $\overline{\braket{\psi|\phi}}=\braket{\phi|\psi}$.
@@ -17,7 +17,7 @@
 - Orthogonal vectors have $\braket{\psi|\phi}=0$ and are perpendicular.
 - In an _orthogonal set_, every possible pair of vectors is orthogonal.
 - In an _orthonormal set_, every vector has length 1 and every pair is orthogonal.
-- __Orthonormal basis__: an orthonormal set spanning the whole space (e.g: the Bell basis: $\{\ket{\phi^+}, \ket{\phi^-}, \ket{\psi^+}, \ket{\phi^-} \}$).
+- __Orthonormal basis__: an orthonormal set spanning the whole space (e.g: the Bell basis: $\{\ket{\phi^+}, \ket{\phi^-}, \ket{\psi^+}, \ket{\psi^-} \}$).
 - Extending to a basis: orthonormal vectors are always linearly independent, so $m$ of them span an $m$-dimensional subspace, and an $n$-dimensional space holds at most $n$ of them. If $m < n$, then $n-m$ vectors can be added to reach a full orthonormal basis.
 # Orthonormal Sets and Unitary Matrices
 - __Unitary matrix__ $U$ has the following:
